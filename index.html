@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Afeef & Fidha Mehrin - Wedding Invitation</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load React and ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    
+    <!-- Load Babel to compile JSX in the browser -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        /* Simple, Standard, Elegant Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+        
+        html { scroll-behavior: smooth; }
+        body { 
+            margin: 0; 
+            padding: 0; 
+            overflow-x: hidden; 
+            background-color: #FBF9F6; /* Warm Ivory */
+        }
+        
+        /* Font Classes */
+        .font-heading { font-family: 'Playfair Display', serif; }
+        .font-body { font-family: 'Montserrat', sans-serif; }
+        .font-arabic { font-family: 'Amiri', serif; }
+
+        /* --- NEW: Cinematic Scroll Reveal with Blur --- */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(35px) scale(0.98);
+            filter: blur(8px);
+            transition: opacity 1.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+                        transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+                        filter 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal-on-scroll.revealed {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+
+        /* --- NEW: Liquid Gold Shimmer Effect --- */
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        .text-shimmer {
+            background: linear-gradient(110deg, #C5A059 20%, #F5E0A3 40%, #C5A059 60%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 5s linear infinite;
+        }
+
+        /* --- NEW: Glass Shine Hover Effect --- */
+        .shine-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        .shine-effect::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            transition: all 0.7s ease;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .shine-effect:hover::after {
+            left: 150%;
+        }
+        
+        .shine-effect-dark::after {
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(197, 160, 89, 0.3) 50%, rgba(255,255,255,0) 100%);
+        }
+
+        /* Subtle Floating Animation for Florals */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(var(--rotation)); }
+            50% { transform: translateY(-10px) rotate(calc(var(--rotation) + 1deg)); }
+            100% { transform: translateY(0px) rotate(var(--rotation)); }
+        }
+        .animate-float-left {
+            --rotation: 135deg;
+            animation: float 8s ease-in-out infinite;
+            will-change: transform;
+        }
+        .animate-float-right {
+            --rotation: -135deg;
+            animation: float 8s ease-in-out infinite;
+            animation-delay: -4s;
+            will-change: transform;
+        }
+
+        /* Clean Arch Container */
+        .arch-container {
+            border: 1px solid rgba(197, 160, 89, 0.8);
+            border-radius: 160px 160px 0 0;
+            position: relative;
+            background-color: rgba(251, 249, 246, 0.85);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 20px 40px rgba(15, 56, 36, 0.05);
+        }
+        @media (min-width: 768px) {
+            .arch-container { border-radius: 200px 200px 0 0; }
+        }
+        .arch-container::before {
+            content: '';
+            position: absolute;
+            top: 6px; left: 6px; right: 6px; bottom: 6px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            border-radius: 154px 154px 0 0;
+            pointer-events: none;
+        }
+        @media (min-width: 768px) {
+            .arch-container::before { border-radius: 194px 194px 0 0; }
+        }
+
+        .floral-corner {
+            position: absolute;
+            width: clamp(200px, 40vw, 350px);
+            opacity: 0.7;
+            mix-blend-mode: multiply;
+            pointer-events: none;
+            z-index: 20;
+        }
+        
+        /* Balanced Card Design */
+        .clean-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            box-shadow: 0 10px 30px rgba(15, 56, 36, 0.04);
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+        }
+        .clean-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(15, 56, 36, 0.08);
+            border-color: rgba(197, 160, 89, 0.5);
+        }
+
+        .parallax-element {
+            will-change: transform;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // --- Custom Minimalist SVG Icons ---
+        const HeartIcon = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        );
+        const ClockIcon = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className}><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        );
+        const MapPinIcon = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        );
+        const SendIcon = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className}><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        );
+
+        // --- Hardware Accelerated Particle System with GLOW ---
+        const useParticles = (canvasRef) => {
+            useEffect(() => {
+                const canvas = canvasRef.current;
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d', { alpha: true });
+                let animationFrameId;
+                let particles = [];
+
+                const resize = () => {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                };
+                window.addEventListener('resize', resize);
+                resize();
+
+                class Particle {
+                    constructor() {
+                        this.x = Math.random() * canvas.width;
+                        this.y = Math.random() * canvas.height;
+                        this.size = Math.random() * 2 + 0.5;
+                        this.speedY = Math.random() * 0.3 + 0.1;
+                        this.speedX = (Math.random() - 0.5) * 0.15;
+                        this.opacity = Math.random() * 0.4 + 0.1;
+                        this.pulse = Math.random() * Math.PI;
+                    }
+                    update() {
+                        this.y -= this.speedY;
+                        this.x += this.speedX;
+                        this.pulse += 0.02;
+                        if (this.y < 0) {
+                            this.y = canvas.height;
+                            this.x = Math.random() * canvas.width;
+                        }
+                    }
+                    draw() {
+                        const currentOpacity = this.opacity + Math.sin(this.pulse) * 0.2;
+                        
+                        ctx.beginPath();
+                        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                        
+                        // Add glow effect
+                        ctx.shadowBlur = 15;
+                        ctx.shadowColor = `rgba(197, 160, 89, ${currentOpacity})`;
+                        ctx.fillStyle = `rgba(197, 160, 89, ${currentOpacity})`;
+                        
+                        ctx.fill();
+                        
+                        // Reset shadow for performance
+                        ctx.shadowBlur = 0;
+                    }
+                }
+
+                for (let i = 0; i < (window.innerWidth < 768 ? 25 : 45); i++) particles.push(new Particle());
+
+                const animate = () => {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    particles.forEach((p) => {
+                        p.update();
+                        p.draw();
+                    });
+                    animationFrameId = requestAnimationFrame(animate);
+                };
+
+                animate();
+                return () => {
+                    window.removeEventListener('resize', resize);
+                    cancelAnimationFrame(animationFrameId);
+                };
+            }, [canvasRef]);
+        };
+
+        // --- Motion Graphics & Parallax Hook ---
+        const useMotionGraphics = () => {
+            useEffect(() => {
+                const observer = new IntersectionObserver(
+                    (entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('revealed');
+                            }
+                        });
+                    },
+                    { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
+                );
+
+                document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
+
+                const handleScroll = () => {
+                    const scrolled = window.scrollY;
+                    document.querySelectorAll('.parallax-element').forEach(el => {
+                        const speed = el.getAttribute('data-speed');
+                        el.style.transform = `translateY(${scrolled * speed}px)`;
+                    });
+                };
+                
+                let ticking = false;
+                window.addEventListener('scroll', () => {
+                    if (!ticking) {
+                        window.requestAnimationFrame(() => {
+                            handleScroll();
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                });
+
+                return () => observer.disconnect();
+            }, []);
+        };
+
+        // --- Main App Component ---
+        function App() {
+            const canvasRef = useRef(null);
+            useParticles(canvasRef);
+            useMotionGraphics();
+
+            const [formState, setFormState] = useState('idle');
+
+            // --- Google Sheets Form Submission ---
+            const handleRSVP = async (e) => {
+                e.preventDefault();
+                setFormState('loading');
+
+                const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyw3mfuVg4a3OlcdjtQdjZOOdIVaTYnnIao7AeNJqSdHIZi-5TofAgGHtgoo6nhm9XNPA/exec"; 
+                const formData = new FormData(e.target);
+
+                try {
+                    await fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        body: formData
+                    });
+                    setFormState('success');
+                } catch (error) {
+                    setFormState('error');
+                }
+            };
+
+            return (
+                <div className="min-h-screen font-body text-[#0F3824] selection:bg-[#C5A059] selection:text-white">
+                    {/* Fixed Glowing Particle Background */}
+                    <canvas ref={canvasRef} className="fixed inset-0 z-0 pointer-events-none" />
+
+                    {/* HERO SECTION */}
+                    <section className="relative min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 z-10">
+                        <div className="absolute inset-0 pointer-events-none parallax-element" data-speed="0.15">
+                        </div>
+                        
+                        <div className="arch-container w-full max-w-2xl px-6 sm:px-12 py-16 sm:py-24 text-center flex flex-col items-center my-12 reveal-on-scroll">
+                            
+                            <div className="font-arabic text-3xl sm:text-4xl text-shimmer mb-8 sm:mb-12 reveal-on-scroll delay-100">
+                                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+                            </div>
+
+                            <p className="font-body text-xs sm:text-sm tracking-[0.3em] text-[#0F3824] mb-2 uppercase font-medium reveal-on-scroll delay-200">Save the Date</p>
+                            <p className="font-body text-[10px] sm:text-xs tracking-[0.2em] text-[#0F3824]/70 mb-8 uppercase reveal-on-scroll delay-200">For the Wedding of</p>
+
+                            <div className="flex items-center gap-4 sm:gap-6 mb-8 w-full max-w-50 justify-center reveal-on-scroll delay-300">
+                                <div className="flex-1 h-px bg-linear-to-r from-transparent to-[#C5A059]"></div>
+                                <HeartIcon size={16} className="text-[#C5A059] fill-[#C5A059] animate-pulse" />
+                                <div className="flex-1 h-px bg-linear-to-l from-transparent to-[#C5A059]"></div>
+                            </div>
+
+                            <div className="reveal-on-scroll delay-300 group">
+                                <h1 className="font-heading text-6xl sm:text-7xl md:text-[6rem] text-[#0F3824] leading-tight mb-2 transition-transform duration-700 group-hover:scale-105">Afeef</h1>
+                                <span className="font-heading italic text-shimmer text-3xl sm:text-4xl my-2 block">&</span>
+                                <h1 className="font-heading text-6xl sm:text-7xl md:text-[6rem] text-[#0F3824] leading-tight mb-12 transition-transform duration-700 group-hover:scale-105">Fidha Mehrin</h1>
+                            </div>
+
+                            <div className="flex items-center justify-center gap-4 sm:gap-8 font-body text-[#0F3824] mb-10 reveal-on-scroll delay-400">
+                                <span className="tracking-[0.2em] text-xs sm:text-sm font-medium uppercase">Sunday</span>
+                                <div className="h-8 sm:h-10 w-[1px] bg-[#0F3824]/20"></div>
+                                <span className="text-2xl sm:text-3xl text-shimmer font-semibold tracking-widest">31•05•2026</span>
+                                <div className="h-8 sm:h-10 w-[1px] bg-[#0F3824]/20"></div>
+                                <span className="tracking-[0.2em] text-xs sm:text-sm font-medium uppercase">May</span>
+                            </div>
+
+                            <p className="font-body text-[9px] sm:text-[10px] tracking-[0.25em] text-[#0F3824]/60 uppercase reveal-on-scroll delay-400">Formal Invitation to Follow</p>
+                        </div>
+                    </section>
+
+                    {/* VENUE & EVENT SECTION */}
+                    <section className="relative py-24 sm:py-32 z-10 bg-white border-y border-[#0F3824]/5">
+                        <div className="absolute inset-0 opacity-[0.04] pointer-events-none bg-[url('https://upload.wikimedia.org/wikipedia/commons/d/d4/Silhouette_of_a_Mosque.svg')] bg-bottom bg-no-repeat bg-contain parallax-element" data-speed="0.08"></div>
+                        
+                        <div className="max-w-5xl mx-auto px-6 sm:px-8 text-center relative z-10">
+                            <HeartIcon className="mx-auto text-[#C5A059] mb-4 reveal-on-scroll" size={24} />
+                            <h2 className="font-heading text-4xl sm:text-5xl text-[#0F3824] mb-16 sm:mb-24 reveal-on-scroll text-shimmer inline-block">The Celebration</h2>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-14">
+                                {/* Nikah Details */}
+                                <div className="clean-card shine-effect p-12 sm:p-14 rounded-2xl reveal-on-scroll delay-100">
+                                    <ClockIcon className="mx-auto text-[#C5A059] mb-6 transition-transform duration-500 group-hover:rotate-12" size={36} />
+                                    <h3 className="font-heading text-3xl sm:text-4xl text-[#0F3824] mb-3">Nikah</h3>
+                                    <p className="font-body text-[#C5A059] font-medium tracking-[0.15em] text-lg mb-6">11:00 AM</p>
+                                    <p className="font-body text-sm sm:text-base text-[#0F3824]/70 leading-relaxed">Join us as we unite in marriage and seek the blessings of the Almighty.</p>
+                                </div>
+
+                                {/* Reception Details */}
+                                <div className="clean-card shine-effect p-12 sm:p-14 rounded-2xl reveal-on-scroll delay-200">
+                                    <MapPinIcon className="mx-auto text-[#C5A059] mb-6 transition-transform duration-500 group-hover:-translate-y-1" size={36} />
+                                    <h3 className="font-heading text-3xl sm:text-4xl text-[#0F3824] mb-3">Reception</h3>
+                                    <p className="font-body text-[#C5A059] font-medium tracking-[0.15em] text-lg mb-6">12:30 PM</p>
+                                    <p className="font-body text-sm sm:text-base text-[#0F3824]/70 leading-relaxed">Bride's Home<br />Valamburam, Kerala, India</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* CONFIRMATION FORM SECTION */}
+                    <section className="relative py-24 sm:py-32 px-6 sm:px-8 z-10 bg-[#0A2618] text-[#FBF9F6] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1578134707168-52467d02ba8e?auto=format&fit=crop&q=80&w=800" alt="Floral Bottom" className="absolute bottom-0 right-0 w-64 sm:w-[500px] opacity-[0.15] mix-blend-screen pointer-events-none parallax-element" data-speed="-0.1" />
+                        
+                        <div className="max-w-3xl mx-auto relative z-10">
+                            <div className="text-center mb-16 sm:mb-20 reveal-on-scroll">
+                                <h2 className="font-heading text-4xl sm:text-5xl text-[#C5A059] mb-6 text-shimmer inline-block">Confirm Your Presence</h2>
+                                <p className="font-body text-sm sm:text-base text-white/80 leading-relaxed font-light tracking-wide">We would be honored to have you with us.<br/>Please let us know if you will be joining by May 1st, 2026.</p>
+                            </div>
+
+                            <div className="bg-white/5 backdrop-blur-md p-8 sm:p-14 rounded-2xl border border-white/10 reveal-on-scroll delay-100 shadow-2xl">
+                                {formState === 'success' ? (
+                                    <div className="text-center py-12 transform transition-all duration-700">
+                                        <div className="w-20 h-20 bg-gradient-to-br from-[#C5A059]/20 to-transparent rounded-full flex items-center justify-center mx-auto mb-6 border border-[#C5A059]/40">
+                                            <HeartIcon className="text-[#C5A059] fill-[#C5A059] animate-pulse" size={32} />
+                                        </div>
+                                        <h3 className="font-heading text-3xl sm:text-4xl text-shimmer mb-4">Jazakallah Khair</h3>
+                                        <p className="font-body text-base sm:text-lg text-white/90 font-light tracking-wide">Your response has been saved. We look forward to celebrating with you.</p>
+                                    </div>
+                                ) : (
+                                    <form onSubmit={handleRSVP} className="space-y-10 font-body">
+                                        <div className="space-y-3 group">
+                                            <label className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A059] transition-colors group-focus-within:text-white">Name(s) of Guest(s)</label>
+                                            <input required name="Name" type="text" className="w-full bg-transparent border-b border-white/20 py-3 text-lg text-white focus:outline-none focus:border-[#C5A059] transition-all placeholder:text-white/30 font-light" placeholder="e.g. Abdullah Rahman & Family" />
+                                        </div>
+
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
+                                            <div className="space-y-3 group">
+                                                <label className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A059] transition-colors group-focus-within:text-white">Will you be joining us?</label>
+                                                <select required name="Attendance" className="w-full bg-transparent border-b border-white/20 py-3 text-lg text-white focus:outline-none focus:border-[#C5A059] transition-all [&>option]:text-[#0F3824] font-light appearance-none">
+                                                    <option value="">Select an option...</option>
+                                                    <option value="Joyfully Accepts">Insha'Allah, I will attend</option>
+                                                    <option value="Regretfully Declines">Regretfully, I cannot make it</option>
+                                                </select>
+                                            </div>
+                                            
+                                            <div className="space-y-3 group">
+                                                <label className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A059] transition-colors group-focus-within:text-white">Total Guests Joining You</label>
+                                                <select required name="Guests" className="w-full bg-transparent border-b border-white/20 py-3 text-lg text-white focus:outline-none focus:border-[#C5A059] transition-all [&>option]:text-[#0F3824] font-light appearance-none">
+                                                    <option value="1">1</option>
+                                                    <option value="2">2</option>
+                                                    <option value="3">3</option>
+                                                    <option value="4">4+</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div className="space-y-3 pt-4 group">
+                                            <label className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A059] transition-colors group-focus-within:text-white">Wishes for the Couple (Optional)</label>
+                                            <textarea name="Message" rows="2" className="w-full bg-transparent border-b border-white/20 py-3 text-lg text-white focus:outline-none focus:border-[#C5A059] transition-all placeholder:text-white/30 font-light resize-none" placeholder="Leave a blessing or piece of advice..."></textarea>
+                                        </div>
+
+                                        <button 
+                                            type="submit" 
+                                            disabled={formState === 'loading'}
+                                            className="w-full mt-10 py-5 bg-[#C5A059] text-[#0A2618] font-body text-sm font-bold tracking-[0.2em] uppercase hover:bg-[#d5b069] transition-all flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed rounded-sm shine-effect-dark shadow-[0_10px_30px_rgba(197,160,89,0.2)]"
+                                        >
+                                            {formState === 'loading' ? 'Sending...' : (
+                                                <React.Fragment>Send Confirmation <SendIcon size={18} className="transform group-hover:translate-x-1 transition-transform" /></React.Fragment>
+                                            )}
+                                        </button>
+                                    </form>
+                                )}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* FOOTER */}
+                    <footer className="bg-[#071A10] text-center py-16 sm:py-24 z-10 relative">
+                        <h2 className="font-heading text-4xl sm:text-5xl text-shimmer mb-6 inline-block">A & F</h2>
+                        <p className="font-body text-[10px] sm:text-xs tracking-[0.4em] text-[#C5A059]/60 uppercase">31 • 05 • 2026</p>
+                    </footer>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
